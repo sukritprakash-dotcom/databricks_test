@@ -1,0 +1,283 @@
+{
+  "datasets": [
+    {
+      "name": "2e9bfff5",
+      "displayName": "Departments Over / At Budget",
+      "queryLines": [
+        "SELECT\n",
+        "    department_name,\n",
+        "    location,\n",
+        "    head_count_budget,\n",
+        "    actual_headcount,\n",
+        "    headcount_remaining,\n",
+        "    budget_status\n",
+        "FROM gold.headcount_vs_budget\n",
+        "ORDER BY\n",
+        "    CASE budget_status\n",
+        "        WHEN 'Over Budget'  THEN 1\n",
+        "        WHEN 'At Budget'    THEN 2\n",
+        "        ELSE 3\n",
+        "    END"
+      ],
+      "catalog": "hr_catalog_sukrit",
+      "schema": "default"
+    },
+    {
+      "name": "570d296a",
+      "displayName": "Monthly Payroll by Department",
+      "queryLines": [
+        "\n",
+        "SELECT\n",
+        "    department_name,\n",
+        "    location,\n",
+        "    total_monthly_payroll,\n",
+        "    employee_count\n",
+        "FROM gold.dept_payroll_summary\n",
+        "ORDER BY total_monthly_payroll DESC\n"
+      ],
+      "catalog": "hr_catalog_sukrit",
+      "schema": "default"
+    },
+    {
+      "name": "19379609",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        ""
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "227ee48d",
+      "displayName": "Dashboards",
+      "layout": [
+        {
+          "widget": {
+            "name": "abb58828",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "570d296a",
+                  "fields": [
+                    {
+                      "name": "location",
+                      "expression": "`location`"
+                    },
+                    {
+                      "name": "department_name",
+                      "expression": "`department_name`"
+                    },
+                    {
+                      "name": "total_monthly_payroll",
+                      "expression": "`total_monthly_payroll`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "frame": {
+                "title": "Monthly Payroll by Department",
+                "showTitle": true
+              },
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "department_name",
+                  "displayName": "Department",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "total_monthly_payroll",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "INR",
+                    "decimalPlaces": {
+                      "type": "exact",
+                      "places": 1
+                    },
+                    "abbreviation": "compact"
+                  },
+                  "displayName": "Total Monthly Payroll",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "location",
+                  "displayName": "Location",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "f388bf4e",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "2e9bfff5",
+                  "fields": [
+                    {
+                      "name": "department_name",
+                      "expression": "`department_name`"
+                    },
+                    {
+                      "name": "location",
+                      "expression": "`location`"
+                    },
+                    {
+                      "name": "head_count_budget",
+                      "expression": "`head_count_budget`"
+                    },
+                    {
+                      "name": "actual_headcount",
+                      "expression": "`actual_headcount`"
+                    },
+                    {
+                      "name": "headcount_remaining",
+                      "expression": "`headcount_remaining`"
+                    },
+                    {
+                      "name": "budget_status",
+                      "expression": "`budget_status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "rowsPerPage": 25,
+              "frame": {
+                "title": "Departments Budget",
+                "showTitle": true
+              },
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "department_name",
+                    "displayName": "Department"
+                  },
+                  {
+                    "fieldName": "location",
+                    "displayName": "Location"
+                  },
+                  {
+                    "fieldName": "head_count_budget",
+                    "displayName": "Headcount Budget"
+                  },
+                  {
+                    "fieldName": "actual_headcount",
+                    "displayName": "Actual Headcount"
+                  },
+                  {
+                    "fieldName": "headcount_remaining",
+                    "displayName": "Remaining"
+                  },
+                  {
+                    "fieldName": "budget_status",
+                    "displayName": "Budget Status"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 6,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "afe9ebbe",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "f189d318",
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {},
+              "frame": {
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#FAFAFB",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#077A9D",
+        "#FFAB00",
+        "#00A972",
+        "#FF3621",
+        "#8BCAE7",
+        "#AB4057",
+        "#99DDB4",
+        "#FCA4A1",
+        "#919191",
+        "#BF7080"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    },
+    "applyModeEnabled": false
+  }
+}
